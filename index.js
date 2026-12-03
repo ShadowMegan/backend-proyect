@@ -1,6 +1,7 @@
 const express = require("express");
 const swaggerUi = require("swagger-ui-express");
 const openapi = require("./docs/openapi.js");
+console.log("OPENAPI CARGADO:", openapi);
 const productosController = require("./src/controllers/productos.controllers");
 
 const app = express()
