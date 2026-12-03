@@ -4,11 +4,11 @@ const prisma = require("./src/lib/prisma");
 async function main() {
   await prisma.producto.createMany({
     data: [
-      { nombre: "Laptop Gamer", fecha: new Date("2026-11-01T09:00:00") },
-      { nombre: "Mouse Gamer", fecha: new Date("2026-11-01T10:00:00") },
-      { nombre: "Pantalla", fecha: new Date("2026-11-01T11:00:00") },
-      { nombre: "LaptopXP Gamer", fecha: new Date("2026-11-01T12:00:00") },
-      { nombre: "Michi Gamer", fecha: new Date("2026-11-01T13:00:00") },
+      { nombre: "Laptop Gamer", precio: 1500.00, fecha: new Date("2026-11-01T09:00:00") },
+      { nombre: "Mouse Gamer", precio: 50.00, fecha: new Date("2026-11-01T10:00:00") },
+      { nombre: "Pantalla", precio: 300.00, fecha: new Date("2026-11-01T11:00:00") },
+      { nombre: "LaptopXP Gamer", precio: 1800.00, fecha: new Date("2026-11-01T12:00:00") },
+      { nombre: "Michi Gamer", precio: 120.00, fecha: new Date("2026-11-01T13:00:00") },
     ],
   });
 
