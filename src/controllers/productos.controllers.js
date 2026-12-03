@@ -1,9 +1,6 @@
-const prisma = require("../lib/prisma");
-exports.crear = async (req, res, next) => {
-  try {
-    const nuevo = await prisma.producto.create({
-      data: req.body,
-    });
-    res.status(201).json(nuevo);
-  } catch (err) { next(err); }
+const { controllers } = require("./crud.controllers");
+
+module.exports = {
+  ...controllers.productos,
+  crear: controllers.productos.create,
 };
