@@ -348,9 +348,17 @@ app.get("/api/edad/:anio", (req, res) => {
 });
 
 app.use("/api/productos", require("./src/routes/productos.routes"));
+app.use("/api/categorias", require("./src/routes/categorias.routes"));
+app.use("/api/clientes", require("./src/routes/clientes.routes"));
+app.use("/api/pedidos", require("./src/routes/pedidos.routes"));
+app.use("/api/proveedores", require("./src/routes/proveedores.routes"));
+app.use("/api/resenas", require("./src/routes/resenas.routes"));
 
 for (const [resource, controller] of Object.entries(controllers)) {
   if (resource === "productos") {
+    continue;
+  }
+  if (["categorias", "clientes", "pedidos", "proveedores", "resenas"].includes(resource)) {
     continue;
   }
   const collectionPath = `/api/${resource}`;
