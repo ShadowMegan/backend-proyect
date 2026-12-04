@@ -347,7 +347,12 @@ app.get("/api/edad/:anio", (req, res) => {
   });
 });
 
+app.use("/api/productos", require("./src/routes/productos.routes"));
+
 for (const [resource, controller] of Object.entries(controllers)) {
+  if (resource === "productos") {
+    continue;
+  }
   const collectionPath = `/api/${resource}`;
   app.get(collectionPath, controller.list);
   app.get(`${collectionPath}/:id`, controller.getById);

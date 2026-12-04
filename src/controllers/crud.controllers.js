@@ -35,6 +35,7 @@ const definitions = {
   productos: {
     model: "producto",
     tag: "Producto",
+    notFoundMessage: "Producto no encontrado",
     fields: {
       nombre: { type: "string", example: "Laptop Gamer" },
       precio: { type: "float", example: 4500.5 },
@@ -190,7 +191,9 @@ function createCrudController(definition) {
         return res.status(200).json(record);
       } catch (error) {
         if (error && error.code === "P2025") {
-          return res.status(404).json({ error: "Registro no encontrado." });
+          return res.status(404).json({
+            error: definition.notFoundMessage || "Registro no encontrado.",
+          });
         }
         return next(error);
       }
@@ -207,7 +210,9 @@ function createCrudController(definition) {
         return res.status(200).json(record);
       } catch (error) {
         if (error && error.code === "P2025") {
-          return res.status(404).json({ error: "Registro no encontrado." });
+          return res.status(404).json({
+            error: definition.notFoundMessage || "Registro no encontrado.",
+          });
         }
         return next(error);
       }
