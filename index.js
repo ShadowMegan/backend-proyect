@@ -9,6 +9,7 @@ const PORT = process.env.PORT || 3000;
 const recordDateExample = "2026-12-03T10:00:00.000Z";
 const MIN_INT32 = -2147483648;
 const MAX_INT32 = 2147483647;
+const authRoutes = require("./src/routes/auth.routes");
 
 function openApiField(field) {
   const fieldType = {
@@ -353,6 +354,7 @@ app.use("/api/clientes", require("./src/routes/clientes.routes"));
 app.use("/api/pedidos", require("./src/routes/pedidos.routes"));
 app.use("/api/proveedores", require("./src/routes/proveedores.routes"));
 app.use("/api/resenas", require("./src/routes/resenas.routes"));
+app.use("/api/auth", authRoutes);
 
 for (const [resource, controller] of Object.entries(controllers)) {
   if (resource === "productos") {
