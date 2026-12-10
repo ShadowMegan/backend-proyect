@@ -8,6 +8,7 @@ const { categoriaSchema } = require("../schemas/categoria.schema");
 const ctrl = controllers.categorias;
 
 router.get("/", ctrl.list);
+router.get("/:id", ctrl.getById);
 router.post("/", validar(categoriaSchema), ctrl.create);
 router.put("/:id", validar(categoriaSchema), ctrl.update);
 router.patch("/:id", validar(categoriaSchema.partial()), ctrl.update);

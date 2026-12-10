@@ -6,6 +6,7 @@ const definitions = {
   categorias: {
     model: "categoria",
     tag: "Categoria",
+    include: { productos: true },
     fields: {
       nombre: { type: "string", example: "Laptops" },
       descripcion: {
@@ -36,11 +37,13 @@ const definitions = {
     model: "producto",
     tag: "Producto",
     notFoundMessage: "Producto no encontrado",
+    include: { categoria: true },
     fields: {
       nombre: { type: "string", example: "Laptop Gamer" },
       precio: { type: "float", example: 4500.5 },
       stock: { type: "integer", example: 8 },
       fecha: { type: "dateTime", example: "2026-11-01T14:00:00" },
+      categoriaId: { type: "integer", example: 1, optional: true },
     },
   },
   proveedores: {
@@ -118,14 +121,16 @@ function validateData(definition, body, partial) {
 
   if (!partial) {
     const missing = Object.keys(definition.fields).filter(
-      (field) => !Object.prototype.hasOwnProperty.call(body, field),
+      (field) =>
+        !definition.fields[field].optional &&
+        !Object.prototype.hasOwnProperty.call(body, field),
     );
     if (missing.length > 0) {
       return { error: `Faltan campos requeridos: ${missing.join(", ")}.` };
     }
   }
 
-  return { data };
+return { data };
 }
 
 function createCrudController(definition) {
@@ -134,8 +139,40 @@ function createCrudController(definition) {
   return {
     async list(req, res, next) {
       try {
-        const records = await model.findMany({ orderBy: { id: "asc" } });
-        return res.status(200).json(records);
+        const { categoriaId, nombre } = req.query;
+        const page = Math.max(1, Number(req.query.page) || 1);
+        const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 10));
+        const skip = (page - 1) * limit;
+
+        const where = {
+          ...(categoriaId && !Number.isNaN(Number(categoriaId)) && {
+            categoriaId: Number(categoriaId),
+          }),
+          ...(nombre && {
+            nombre: { contains: nombre, mode: "insensitive" },
+          }),
+        };
+
+        const [data, total] = await prisma.$transaction([
+          model.findMany({
+            where,
+            orderBy: { id: "asc" },
+            skip,
+            take: limit,
+            ...(definition.include ? { include: definition.include } : {}),
+          }),
+          model.count({ where }),
+        ]);
+
+        return res.status(200).json({
+          data,
+          meta: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit),
+          },
+        });
       } catch (error) {
         return next(error);
       }
@@ -148,7 +185,10 @@ function createCrudController(definition) {
       }
 
       try {
-        const record = await model.findUnique({ where: { id } });
+        const record = await model.findUnique({
+          where: { id },
+          ...(definition.include ? { include: definition.include } : {}),
+        });
         if (!record) {
           return res.status(404).json({ error: "Registro no encontrado." });
         }
@@ -168,6 +208,11 @@ function createCrudController(definition) {
         const record = await model.create({ data: result.data });
         return res.status(201).json(record);
       } catch (error) {
+        if (error && error.code === "P2003") {
+          return res.status(400).json({
+            error: "La categoría no existe",
+          });
+        }
         return next(error);
       }
     },
@@ -190,6 +235,11 @@ function createCrudController(definition) {
         });
         return res.status(200).json(record);
       } catch (error) {
+        if (error && error.code === "P2003") {
+          return res.status(400).json({
+            error: "La categoría no existe",
+          });
+        }
         if (error && error.code === "P2025") {
           return res.status(404).json({
             error: definition.notFoundMessage || "Registro no encontrado.",

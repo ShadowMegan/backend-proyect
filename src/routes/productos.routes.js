@@ -5,11 +5,12 @@ const ctrl = require("../controllers/productos.controllers");
 const validar = require("../middlewares/validar");
 const { productoSchema } = require("../schemas/producto.schema");
 const auth = require("../middlewares/auth");
+const permitir = require("../middlewares/permitir");
 
 router.get("/", ctrl.listar); // público
 router.post("/", auth, validar(productoSchema), ctrl.crear); // protegido
-router.put("/:id", auth, validar(productoSchema), ctrl.actualizar); // protegido
-router.patch("/:id", auth, validar(productoSchema.partial()), ctrl.actualizar); // protegido
-router.delete("/:id", auth, ctrl.eliminar); // protegido
+router.put("/:id", auth, permitir("admin"), validar(productoSchema), ctrl.actualizar); // solo admin
+router.patch("/:id", auth, permitir("admin"), validar(productoSchema.partial()), ctrl.actualizar); // solo admin
+router.delete("/:id", auth, permitir("admin"), ctrl.eliminar); // solo admin
 
 module.exports = router;

@@ -5,6 +5,7 @@ const productoSchema = z.object({
   precio: z.number().positive("Debe ser mayor a 0"),
   stock: z.number().int().min(0).default(0),
   fecha: z.string().refine((value) => !Number.isNaN(Date.parse(value)), "Fecha inválida"),
+  categoriaId: z.number().int().positive().optional(),
 });
 
 module.exports = { productoSchema };
