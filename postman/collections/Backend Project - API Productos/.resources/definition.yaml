@@ -1,0 +1,9 @@
+$kind: collection
+description: |-
+  Colección de ejemplo: Auth, Productos (recurso principal) y Categorías (relacionado).
+
+  Antes de correr el Runner:
+  1. Selecciona el entorno (Local o Render) en la esquina superior derecha.
+  2. Corre la carpeta Auth primero (Registrar -> Login usuario -> Login admin) para que los tokens queden guardados en el entorno.
+  3. Para que "Login admin" funcione, el usuario que registres debe tener rol="admin" en la base de datos (el registro normal siempre crea rol="usuario"; promueve ese usuario manualmente una vez, por ejemplo con Prisma Studio).
+  4. Corre la carpeta Productos completa: usa el Runner para ver los 9 tests mínimos en verde.

@@ -1,0 +1,3 @@
+$kind: collection
+description: Los 9 tests mínimos adaptados al recurso principal (Productos). Córrelos en orden con el Runner.
+order: 2000

@@ -12,5 +12,6 @@ router.post("/", auth, validar(productoSchema), ctrl.crear); // protegido
 router.put("/:id", auth, permitir("admin"), validar(productoSchema), ctrl.actualizar); // solo admin
 router.patch("/:id", auth, permitir("admin"), validar(productoSchema.partial()), ctrl.actualizar); // solo admin
 router.delete("/:id", auth, permitir("admin"), ctrl.eliminar); // solo admin
+router.get("/:id", ctrl.obtener); // público
 
 module.exports = router;

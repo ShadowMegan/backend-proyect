@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/api/productos"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenAdmin}}
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Producto de prueba",
+      "fecha": "2026-11-01T09:00:00",
+      "precio": 100,
+      "stock": 5
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Rol admin -> 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      const jsonData = pm.response.json();
+
+      pm.test("El producto creado tiene id", function () {
+          pm.expect(jsonData).to.have.property("id");
+      });
+
+      pm.environment.set("productoId", jsonData.id);
+    language: text/javascript
+order: 4000

@@ -1,0 +1,10 @@
+name: Render
+values:
+  - key: baseUrl
+    value: 'https://tu-app.onrender.com'
+  - key: tokenUsuario
+    value: ''
+  - key: tokenAdmin
+    value: ''
+  - key: productoId
+    value: ''

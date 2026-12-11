@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/productos/{{productoId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenAdmin}}
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Producto de prueba (actualizado)",
+      "fecha": "2026-11-01T09:00:00",
+      "precio": 150,
+      "stock": 8
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Actualizacion exitosa -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 7000

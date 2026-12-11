@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "admin.demo@example.com",
+      "password": "password123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Login admin -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      const jsonData = pm.response.json();
+
+      pm.test("La respuesta contiene un token", function () {
+          pm.expect(jsonData).to.have.property("token");
+      });
+
+      pm.environment.set("tokenAdmin", jsonData.token);
+    language: text/javascript
+order: 3000

@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/categorias"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Categoría de prueba"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Sin token -> 401", function () {
+          pm.response.to.have.status(401);
+      });
+    language: text/javascript
+order: 2000

@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/productos?page=1&limit=10"
+method: GET
+queryParams:
+  page: "1"
+  limit: "10"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("La respuesta trae paginacion", function () {
+          const data = pm.response.json();
+          pm.expect(data).to.have.property("data");
+          pm.expect(data).to.have.property("total");
+          pm.expect(data).to.have.property("page");
+          pm.expect(data).to.have.property("totalPages");
+      });
+    language: text/javascript
+order: 1000
